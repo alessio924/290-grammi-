@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Menu - {{nome_pizzeria}} </title>
+        <style>
+            body {
+                font-family: 'Times New Roman', Times, serif, sans-serif;
+                margin: 0;
+                background-color: #141414;
+                color: #f4f4f4;
+            }
+            header {
+                position: relative;
+                overflow: hidden;
+                padding: 50px 20px;
+                text-align: center;
+                background-color: #000000;
+                background-image: url("{{ url_for('static',filename='images/sfondo.png') }}");
+                background-size: cover;
+                background-position:center;
+                opacity:0.9;
+                
+            }
+            header::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: url("{{ url_for('static', filename='images/logo.png') }}");
+                background-repeat: no-repeat;
+                background-size: 3.2cm ;
+                background-position: top ;
+                margin-top: 10px;
+                opacity: 1;
+                z-index: 0;
+            }
+            header > * {
+                position: relative;
+                z-index: 1;
+                
+            }
+            header h1 {
+                margin: 80px 0 10px 0;
+                font-size: 3rem;
+                color:#E5C897;
+                    
+                  
+                
+            }
+            header p {
+                margin: 12px 0 20px 0;
+                color: #E5C897;
+                font-size: 2.5rem;
+                -webkit-text-stroke: 0.5px #E5C897;
+
+            }
+
+
+
+            .btn {
+                display: inline-block;
+                width: fit-content;
+                margin:  15px 15px 0 15px;
+                padding: 10px 25px;
+                background-color: rgba(0, 0, 0, 0.4);
+                color: #E5C897;
+                text-decoration: none;
+                border-radius: 10px;
+                border: 2px solid #E5C897;
+                font-weight: bold;
+                font-size: 1.6rem;
+                
+            } 
+
+
+            main {
+                max-width: 800px;
+                margin: 40px auto;
+                padding: 0 50px;
+            }
+            .card {
+                background-color: #000000;
+                padding: 10px 15px;
+                border-radius: 8px;
+                margin-bottom: 14px;
+                border-left: 10px solid #E5C897;
+            }
+            .card-top {
+                display: flex;
+                justify-content: space-between;
+                font-weight: bold;
+                font-size: 1.1rem;
+                color:#E5C897
+            }
+            .card-desc {
+                margin-top: 10px;
+                color: #E5C897;
+                font-size: 0.95rem;
+            }
+           a,
+           a:visited,
+           a:hover{
+            text-decoration: none;
+           } 
+        </style> 
+    </head>
+    <body>
+        <header>
+            <h1>{{ nome_pizzeria }}</h1>
+            <p>PIZZE</p>
+            <a href="{{ url_for('home')}}" class="btn">Home</a>
+            <a href="{{ url_for('pagine_starter')}}" class="btn">Starter</a>
+            <a href="{{ url_for('pagine_bevande')}}" class="btn">Bevande</a>
+        </header>
+    
+
+        
+        <main>
+            <section class="menu_box" id="menu">
+                {% for item in menu %}
+                    <div class="card">
+                        <div class="card-top">
+                            <span>{{ item.nome }}</span>
+                            <span>{{ item.prezzo }}</span>
+                        </div>
+                        <p class="card-desc">{{ item.ingredienti }}</p>
+                    </div>
+                {% endfor %}
+            </section>
+        </main>
+
+    </body>
+    
+    
+</html>
