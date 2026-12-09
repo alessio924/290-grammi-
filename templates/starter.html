@@ -3,8 +3,15 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Starter - {{nome_pizzeria}} </title>
+        <title>STARTER - {{nome_pizzeria}} </title>
         <style>
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+
+
             body {
                 font-family: 'Times New Roman', Times, serif, sans-serif;
                 margin: 0;
@@ -75,18 +82,46 @@
                 
             } 
 
+            .btn-cat {
+                font-size: 1.1rem;
+                padding: 7px 16px;
+                margin: 8px 8px 0 0;
+            }
+
+            .btn-cat.attivo {
+                background-color: #E5C897;
+                color: #141414;
+                border-color: #E5C897;
+            }
+
+
+
+            /* Titolo del livello evidenziato */
+            h2 {
+                scroll-margin-top: 20px;
+                transition: all 0.25s ease;
+            }
+            h2.titolo-attivo {
+                background-color: #E5C897;
+                color: #141414;
+                padding: 6px 14px;
+                border-radius: 8px;
+                display: inline-block;
+            }
+
+
 
             main {
                 max-width: 800px;
                 margin: 40px auto;
-                padding: 0 50px;
+                padding: 0 20px;
             }
             .card {
                 background-color: #000000;
-                padding: 10px 15px;
+                padding: 16px 20px;
                 border-radius: 8px;
                 margin-bottom: 14px;
-                border-left: 10px solid #E5C897;
+                border-left: 4px solid #E5C897;
             }
             .card-top {
                 display: flex;
@@ -119,18 +154,102 @@
 
         
         <main>
-            <section class="menu_box" id="starter">
-                {% for item in starter %}
-                    <div class="card">
-                        <div class="card-top">
-                            <span>{{ item.nome }}</span>
-                            <span>{{ item.prezzo }}</span>
+
+         <a href="#antipasti" class="btn btn-cat">Antipasti</a>
+         <a href="#caldi" class="btn btn-cat">Caldi</a>
+
+
+            <div>
+                <h2 id="antipasti">ANTIPASTI </h2>
+                <section class="menu_box" >
+                    {% for item in starter %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
                         </div>
-                        <p class="card-desc">{{ item.ingredienti }}</p>
-                    </div>
-                {% endfor %}
-            </section>
+                    {% endfor %}
+                </section>
+            </div>
+
+            <div>
+                <h2 id="caldi">I CALDI DI 290 GRAMMI </h2>
+                <section class="menu_box" >
+                    {% for item in starter %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
+                        </div>
+                    {% endfor %}
+                </section>
+            </div>
+
+
+            
         </main>
+
+
+
+
+        <script>
+                const pulsantiCat = document.querySelectorAll('.btn-cat');
+                const titoliLivello = document.querySelectorAll('main h2[id]');
+                let bloccoScrollPerClick = false;
+                let timerClick;
+
+                function impostaAttivo(id) {
+                    pulsantiCat.forEach(btn => {
+                        btn.classList.toggle('attivo', btn.getAttribute('href') === '#' + id);
+                    });
+                    titoliLivello.forEach(h2 => {
+                        h2.classList.toggle('titolo-attivo', h2.id === id);
+                    });
+                }
+
+                pulsantiCat.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('href').replace('#', '');
+                        impostaAttivo(id);
+
+                        // Evita che lo scroll smooth sovrascriva la scelta appena cliccata
+                        bloccoScrollPerClick = true;
+                        clearTimeout(timerClick);
+                        timerClick = setTimeout(() => {
+                            bloccoScrollPerClick = false;
+                        }, 700);
+                    });
+                });
+
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        if (bloccoScrollPerClick) return;
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                impostaAttivo(entry.target.id);
+                            }
+                        });
+                    },
+                    { rootMargin: '-10% 0px -40% 0px' }
+                );
+
+                titoliLivello.forEach(h2 => observer.observe(h2));
+
+                window.addEventListener('scroll', () => {
+                    if (bloccoScrollPerClick) return;
+                    const vicinoAlFondo = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+                    if (vicinoAlFondo && titoliLivello.length > 0) {
+                        const ultimo = titoliLivello[titoliLivello.length - 1];
+                        impostaAttivo(ultimo.id);
+                    }
+                });
+        </script>
+
+
 
     </body>
     

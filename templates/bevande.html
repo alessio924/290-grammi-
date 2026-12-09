@@ -5,6 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Starter - {{nome_pizzeria}} </title>
         <style>
+            html {
+                scroll-behavior: smooth;
+            }
+
             body {
                 font-family: 'Times New Roman', Times, serif, sans-serif;
                 margin: 0;
@@ -21,7 +25,6 @@
                 background-size: cover;
                 background-position:center;
                 opacity:0.9;
-                
             }
             header::before {
                 content: "";
@@ -38,27 +41,18 @@
             header > * {
                 position: relative;
                 z-index: 1;
-                
             }
             header h1 {
                 margin: 80px 0 10px 0;
                 font-size: 3rem;
                 color:#E5C897;
-                
-                
-                
-                
             }
             header p {
                 margin: 12px 0 20px 0;
                 color: #E5C897;
                 font-size: 2.5rem;
                 -webkit-text-stroke: 0.5px #E5C897;
-
             }
-
-
-
             .btn {
                 display: inline-block;
                 width: fit-content;
@@ -71,21 +65,40 @@
                 border: 2px solid #E5C897;
                 font-weight: bold;
                 font-size: 1.6rem;
-                
             } 
-
-
+            .btn-cat {
+                font-size: 1.1rem;
+                padding: 7px 16px;
+                margin: 8px 8px 0 0;
+            }
+            .btn-cat.attivo {
+                background-color: #E5C897;
+                color: #141414;
+                border-color: #E5C897;
+            }
+            /* Titolo del livello evidenziato */
+            h2 {
+                scroll-margin-top: 20px;
+                transition: all 0.25s ease;
+            }
+            h2.titolo-attivo {
+                background-color: #E5C897;
+                color: #141414;
+                padding: 6px 14px;
+                border-radius: 8px;
+                display: inline-block;
+            }
             main {
                 max-width: 800px;
                 margin: 40px auto;
-                padding: 0 50px;
+                padding: 0 20px;
             }
             .card {
                 background-color: #000000;
-                padding: 10px 15px;
+                padding: 16px 20px;
                 border-radius: 8px;
                 margin-bottom: 14px;
-                border-left: 10px solid #E5C897;
+                border-left: 4px solid #E5C897;
             }
             .card-top {
                 display: flex;
@@ -99,13 +112,14 @@
                 color: #E5C897;
                 font-size: 0.95rem;
             }
-           a,
-           a:visited,
-           a:hover{
-            text-decoration: none;
-           } 
+            a,
+            a:visited,
+            a:hover {
+                text-decoration: none;
+            } 
         </style> 
     </head>
+
     <body>
         <header>
             <h1>{{ nome_pizzeria }}</h1>
@@ -114,24 +128,154 @@
             <a href="{{ url_for('pagine_menu')}}" class="btn">Pizze</a>
             <a href="{{ url_for('pagine_starter')}}" class="btn">Starter</a>
         </header>
-    
 
-        
         <main>
-            <section class="menu_box" id="bevande">
-                {% for item in bevande %}
-                    <div class=card>
-                        <div class="card-top">
-                            <span>{{ item.nome }}</span>
-                            <span>{{ item.prezzo }}</span>
+            <a href="#vini_rossi" class="btn btn-cat">Vini Rossi</a>
+            <a href="#vini_bianchi" class="btn btn-cat">Vini Bianchi</a>
+            <a href="#bollicine" class="btn btn-cat">Bollicine</a>
+            <a href="#birre_alla_spina" class="btn btn-cat">Birre alla Spina</a>
+            <a href="#birre_artigianali" class="btn btn-cat">Birre Artigianali</a>
+            <a href="#bibite" class="btn btn-cat">Bibite</a>
+            <a href="#dopo_pasto" class="btn btn-cat">Dopo Pasto</a>
+
+            <div>
+                <h2 id="vini_rossi"> VINI ROSSI</h2>
+                <section class="menu_box">
+                    {% for item in bevande %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
                         </div>
-                        <p class="card-desc">{{ item.ingredienti }}</p>
-                    </div>
-                {% endfor %}
-            </section>
+                    {% endfor %}
+                </section>
+            </div>
+
+            <div>
+                <h2 id="vini_bianchi"> VINI BIANCHI</h2>
+                <section class="menu_box">
+                    {% for item in bevande %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
+                        </div>
+                    {% endfor %}
+                </section>    
+            </div>    
+
+            <div>
+                <h2 id="bollicine"> BOLLICINE</h2>
+                <section class="menu_box">
+                    {% for item in bevande %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
+                        </div>
+                    {% endfor %}
+                </section>
+            </div>
+
+            <div>
+                <h2 id="birre_alla_spina"> BIRRE ALLA SPINA</h2>
+                <section class="menu_box">
+                    {% for item in bevande %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
+                        </div>
+                    {% endfor %}
+                </section>
+            </div>
+
+            <div>
+                <h2 id="birre_artigianali"> BIRRE ARTIGIANALI</h2>
+                <section class="menu_box">
+                    {% for item in bevande %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
+                        </div>
+                    {% endfor %}
+                </section>
+            </div>
+
+            <div>
+                <h2 id="bibite"> BIBITE</h2>
+                <section class="menu_box">
+                    {% for item in bevande %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
+                        </div>
+                    {% endfor %}
+                </section>
+            </div>
+
+            <div>
+                <h2 id="dopo_pasto"> DOPO PASTO</h2>
+                <section class="menu_box">
+                    {% for item in bevande %}
+                        <div class="card">
+                            <div class="card-top">
+                                <span>{{ item.nome }}</span>
+                                <span>{{ item.prezzo }}</span>
+                            </div>
+                            <p class="card-desc">{{ item.ingredienti }}</p>
+                        </div>
+                    {% endfor %}
+                </section>
+            </div>
         </main>
 
+        <script>
+            const pulsantiCat = document.querySelectorAll('.btn-cat');
+            const titoliLivello = document.querySelectorAll('main h2[id]');
+
+            function impostaAttivo(id) {
+                pulsantiCat.forEach(btn => {
+                    btn.classList.toggle('attivo', btn.getAttribute('href') === '#' + id);
+                });
+                titoliLivello.forEach(h2 => {
+                    h2.classList.toggle('titolo-attivo', h2.id === id);
+                });
+            }
+
+            pulsantiCat.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('href').replace('#', '');
+                    impostaAttivo(id);
+                });
+            });
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            impostaAttivo(entry.target.id);
+                        }
+                    });
+                },
+                { rootMargin: '-10% 0px -40% 0px' }
+            );
+
+            titoliLivello.forEach(h2 => observer.observe(h2));
+        </script>
     </body>
-    
-    
 </html>

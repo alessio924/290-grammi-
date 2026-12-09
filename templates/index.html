@@ -57,9 +57,9 @@
 
         }
         .btn {
-            display: block;
+            display: inline-block;
             width: fit-content;
-            margin:  15px auto 0 auto;
+            margin:  15px 10px 0 10px;
             padding: 12px 30px;
             background-color: rgba(0, 0, 0, 0.4);
             color: #E5C897;
@@ -68,6 +68,21 @@
             border: 2px solid #E5C897;
             font-weight: bold;
             font-size: 1.6rem;
+            
+        } 
+
+        .btn-det {
+            display: inline-block;
+            width: fit-content;
+            margin:  15px 10px 0 10px;
+            padding: 8px 30px;
+            background-color: rgba(0, 0, 0, 0.4);
+            color: #E5C897;
+            text-decoration: none;
+            border-radius: 10px;
+            border: 2px solid #E5C897;
+            font-weight: bold;
+            font-size: 1.3rem;
             
         } 
         
@@ -168,12 +183,27 @@
         <p>Panetti da 290 grammi, lunga lievitazione e cottura curata.</p>
         <a href="{{ url_for('pagine_menu')}}" class="btn">Menu</a>
         <a href="#storia" class="btn">Storia</a>
-        <a href="{{ url_for('pagine_contatti')}}" class="btn">Orari</a>
-    </header>
+        
+
+     </header>
     
     
 
     <main id="pizze">
+        <a href="{{ url_for('pagine_contatti')}}" class="btn-det">Orari</a>
+        <a href="https://www.google.com/maps/place/290+Grammi/@40.9147877,14.785458,17z/data=!4m8!3m7!1s0x133bcda41764be4d:0x71b83d57ba69e205!8m2!3d40.9147877!4d14.785458!9m1!1b1!16s%2Fg%2F11yz7qwknv?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-det"> Recensioni</a>
+        <a href="https://glovoapp.com/it/it/avellino/stores/290-grammi-pizzeria-avo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-det"> Glovo</a>
+        <a href="https://deliveroo.it/it/menu/benevento/avellino/290-grammi-via-enrico-fioretti-5"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-det">  Deliveroo</a>
+
         <h2>Le Più Popolari</h2>
 
         {% for pizza in pizze %}
